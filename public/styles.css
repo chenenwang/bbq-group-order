@@ -1629,6 +1629,18 @@ body {
   justify-content: center;
 }
 
+.verify-avatar {
+  width: 54px;
+  height: 54px;
+  font-size: 1.35rem;
+  margin: 0 auto 10px;
+}
+
+.verify-phrase {
+  color: var(--ember-dark);
+  font-weight: 900;
+}
+
 .identity-name {
   font-size: 1rem;
   font-weight: 800;

@@ -217,18 +217,39 @@
     </div>
   </div>
 
-  <!-- MODAL 1: Identity Picker (No Password!) -->
+  <!-- MODAL 1: Identity Picker (with "我是XX" Confirmation Step) -->
   <div id="identity-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="identity-title">
     <div class="modal-card identity-card">
-      <div class="identity-header">
-        <div class="identity-logo">🔥</div>
-        <h2 id="identity-title">烤串兄弟 × 有飲・點餐系統</h2>
-        <p class="muted">免密碼登入！直接點選你的名字開始點餐與點飲料</p>
+      <!-- Step 1: Pick Member -->
+      <div id="identity-step-pick">
+        <div class="identity-header">
+          <div class="identity-logo">🔥</div>
+          <h2 id="identity-title">烤串兄弟 × 有飲・點餐系統</h2>
+          <p class="muted">點選你的名字並完成身份確認，避免誤點別人的餐點</p>
+        </div>
+        <div id="identity-grid" class="identity-grid"></div>
+        <div class="identity-footer">
+          <button id="btn-peek-summary" class="btn btn-outline btn-full" type="button">🧾 先看大家的點餐總整理</button>
+          <button id="btn-close-identity" class="btn-text-sm hidden" type="button">關閉視窗</button>
+        </div>
       </div>
-      <div id="identity-grid" class="identity-grid"></div>
-      <div class="identity-footer">
-        <button id="btn-peek-summary" class="btn btn-outline btn-full" type="button">🧾 先看大家的點餐總整理</button>
-        <button id="btn-close-identity" class="btn-text-sm hidden" type="button">關閉視窗</button>
+
+      <!-- Step 2: Type "我是XX" to Confirm -->
+      <div id="identity-step-verify" class="hidden">
+        <div class="identity-header">
+          <div id="verify-avatar" class="identity-avatar verify-avatar">?</div>
+          <h2 id="verify-title">確認你的身份</h2>
+          <p id="verify-prompt" class="muted">為避免誤選別人的菜單，請輸入「我是XX」</p>
+        </div>
+        <div class="form-group">
+          <label id="verify-label" for="identity-verify-input">請輸入確認文字</label>
+          <input id="identity-verify-input" type="text" maxlength="20" placeholder="" autocomplete="off" />
+          <p id="identity-verify-error" class="form-error hidden"></p>
+        </div>
+        <div class="confirm-actions">
+          <button id="btn-verify-back" class="btn btn-outline" type="button">← 重選別人</button>
+          <button id="btn-verify-confirm" class="btn btn-primary" type="button">確認進入</button>
+        </div>
       </div>
     </div>
   </div>

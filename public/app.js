@@ -10,6 +10,7 @@
     memberIndex: {},
     state: null, // { version, updatedAt, stores: { bbq: { members }, drink: { members } } }
     currentMember: null,
+    pendingMember: null,
     activeTab: 'bbq', // 'bbq' | 'drink' | 'people' | 'summary'
     activeCategoryByStore: { bbq: 'all', drink: 'all' },
     searchByStore: { bbq: '', drink: '' },
@@ -733,23 +734,76 @@
     document.body.scrollTop = 0;
   }
 
+  function showIdentityPickStep() {
+    app.pendingMember = null;
+    $('identity-step-verify').classList.add('hidden');
+    $('identity-step-pick').classList.remove('hidden');
+  }
+
+  function showIdentityVerifyStep(memberId) {
+    const m = app.memberIndex[memberId];
+    if (!m) return;
+    app.pendingMember = memberId;
+
+    const expected = '我是' + m.name;
+    const avatarEl = $('verify-avatar');
+    avatarEl.textContent = m.short;
+    avatarEl.style.background = m.color;
+    $('verify-title').textContent = '確認你是「' + m.name + '」';
+    $('verify-prompt').innerHTML = '為避免誤選別人的菜單，請輸入 <span class="verify-phrase">' + escapeHtml(expected) + '</span>';
+    $('verify-label').textContent = '請輸入：' + expected;
+
+    const inputEl = $('identity-verify-input');
+    const errEl = $('identity-verify-error');
+    inputEl.value = '';
+    inputEl.placeholder = expected;
+    errEl.textContent = '';
+    errEl.classList.add('hidden');
+
+    $('identity-step-pick').classList.add('hidden');
+    $('identity-step-verify').classList.remove('hidden');
+    setTimeout(function () { inputEl.focus(); }, 30);
+  }
+
+  function submitIdentityVerify() {
+    if (!app.pendingMember) return;
+    const expected = '我是' + app.pendingMember;
+    const inputEl = $('identity-verify-input');
+    const errEl = $('identity-verify-error');
+    const normalizedInput = inputEl.value.replace(/\s+/g, '').toLowerCase();
+    const normalizedExpected = expected.replace(/\s+/g, '').toLowerCase();
+
+    if (normalizedInput !== normalizedExpected) {
+      errEl.textContent = '輸入內容不符，請輸入「' + expected + '」才能進入喔！';
+      errEl.classList.remove('hidden');
+      inputEl.focus();
+      inputEl.select();
+      return;
+    }
+
+    selectMember(app.pendingMember);
+  }
+
   function openIdentityModal() {
     renderIdentityModalGrid();
+    showIdentityPickStep();
     $('identity-modal').classList.remove('hidden');
   }
 
   function closeIdentityModal() {
+    app.pendingMember = null;
     $('identity-modal').classList.add('hidden');
   }
 
   function selectMember(memberId) {
     app.currentMember = memberId;
+    app.pendingMember = null;
     try {
       localStorage.setItem(STORAGE_MEMBER_KEY, memberId);
     } catch (e) {}
     closeIdentityModal();
     renderAll();
-    showToast('已切換為「' + memberId + '」，可以開始點餐與點飲料囉！');
+    showToast('歡迎「' + memberId + '」，可以開始點餐與點飲料囉！');
   }
 
   function ensureMemberSelected() {
@@ -1216,11 +1270,27 @@
       setMemberDone(app.currentMember, !stats.done);
     });
 
-    // Identity modal
+    // Identity modal (pick -> verify "我是XX")
     $('identity-grid').addEventListener('click', function (e) {
       const btn = e.target.closest('[data-pick-member]');
       if (!btn) return;
-      selectMember(btn.getAttribute('data-pick-member'));
+      const picked = btn.getAttribute('data-pick-member');
+      if (app.currentMember === picked) {
+        closeIdentityModal();
+        return;
+      }
+      showIdentityVerifyStep(picked);
+    });
+
+    $('btn-verify-back').addEventListener('click', showIdentityPickStep);
+    $('btn-verify-confirm').addEventListener('click', submitIdentityVerify);
+    $('identity-verify-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitIdentityVerify();
+      } else {
+        $('identity-verify-error').classList.add('hidden');
+      }
     });
 
     $('btn-peek-summary').addEventListener('click', function () {
