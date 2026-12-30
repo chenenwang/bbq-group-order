@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bbq-group-order
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"
+    healthCheckPath: /healthz
+    envVars:
+      - key: RESET_PASSWORD
+        value: "0515"

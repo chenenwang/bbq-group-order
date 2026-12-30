@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1E1916" />
+  <title>烤串兄弟 × 有飲｜5人點餐紀錄系統</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🔥</span>
+        <div class="brand-text">
+          <h1>烤串兄弟 × 有飲</h1>
+          <div class="sync-row">
+            <span id="sync-dot" class="sync-dot online"></span>
+            <span id="sync-text" class="sync-text">5人即時同步中</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-done-toggle" class="btn-done hidden" type="button" title="標記自己是否已選好餐點與飲料">
+          <span id="done-icon">○</span>
+          <span id="done-label">我點好了！</span>
+        </button>
+        <button id="btn-switch-member" class="member-pill" type="button">
+          <span id="current-member-avatar" class="mini-avatar">?</span>
+          <span id="current-member-name">選擇你是誰</span>
+          <span class="caret">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Unified 4-Tab Navigation -->
+    <nav class="top-tabs four-tabs" aria-label="主要功能頁籤">
+      <button class="tab-btn active" data-tab="bbq" type="button">
+        <span class="tab-icon">🍢</span>
+        <span>點菜菜單</span>
+      </button>
+      <button class="tab-btn" data-tab="drink" type="button">
+        <span class="tab-icon">🧋</span>
+        <span>飲料菜單</span>
+      </button>
+      <button class="tab-btn" data-tab="people" type="button">
+        <span class="tab-icon">👥</span>
+        <span>每人明細</span>
+        <span id="tab-people-badge" class="tab-badge">0/5</span>
+      </button>
+      <button class="tab-btn" data-tab="summary" type="button">
+        <span class="tab-icon">🧾</span>
+        <span>餐點總統整</span>
+        <span class="tab-badge-pair">
+          <span id="tab-summary-bbq" class="tab-badge accent">🔥 $0</span>
+          <span id="tab-summary-drink" class="tab-badge drink-accent-bg">🧋 $0</span>
+        </span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- TAB 1: BBQ MENU (點菜菜單) -->
+    <section id="view-bbq" class="tab-view active">
+      <div class="promo-card">
+        <div class="promo-top">
+          <div class="promo-hours">
+            <span class="promo-store-tag">烤串兄弟</span>
+            <span id="bbq-store-hours">週二至週日 17:00–00:30（每週一公休）</span>
+          </div>
+          <a id="bbq-link-inline" class="store-link-mini" href="#" target="_blank" rel="noopener noreferrer">原店菜單 ↗</a>
+        </div>
+        <div class="promo-progress-wrap">
+          <div class="promo-progress-header">
+            <span id="promo-status-text" class="promo-status-text">滿 $300 送蒜香椒鹽炸豆干一份・滿 $500 送雙倍</span>
+            <span id="promo-group-total" class="promo-group-total">烤串全體 $0</span>
+          </div>
+          <div class="promo-bar-track">
+            <div id="promo-bar-fill" class="promo-bar-fill" style="width: 0%"></div>
+            <div class="promo-tick" style="left: 60%" title="滿 $300"></div>
+          </div>
+          <div class="promo-scale">
+            <span>$0</span>
+            <span>$300 送豆干</span>
+            <span>$500 雙倍豆干</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="bbq-search" type="search" placeholder="搜尋串燒、雞排、麻糬、炸物、飲料…" autocomplete="off" />
+          <button id="btn-clear-bbq-search" class="btn-clear-search hidden" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+        <div id="bbq-category-chips" class="category-chips" role="tablist" aria-label="烤串菜單分類"></div>
+      </div>
+
+      <div id="bbq-menu-list" class="menu-list"></div>
+    </section>
+
+    <!-- TAB 2: DRINK MENU (飲料菜單) -->
+    <section id="view-drink" class="tab-view">
+      <div class="promo-card compact">
+        <div class="promo-top">
+          <div class="promo-hours">
+            <span class="promo-store-tag drink-tag">有飲 Youin</span>
+            <span id="drink-store-hours">中杯 M 500ml・大杯 L 660ml（溫熱飲僅做中杯）</span>
+          </div>
+          <a id="drink-link-inline" class="store-link-mini drink-link" href="#" target="_blank" rel="noopener noreferrer">官方菜單 ↗</a>
+        </div>
+      </div>
+
+      <div class="menu-controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="drink-search" type="search" placeholder="搜尋紅茶、奶茶、椪糖、優優、鮮奶茶、可可…" autocomplete="off" />
+          <button id="btn-clear-drink-search" class="btn-clear-search hidden" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+        <div id="drink-category-chips" class="category-chips" role="tablist" aria-label="飲料菜單分類"></div>
+      </div>
+
+      <div id="drink-menu-list" class="menu-list"></div>
+    </section>
+
+    <!-- TAB 3: BY PERSON (每人明細：同畫面顯示餐點＋飲料) -->
+    <section id="view-people" class="tab-view">
+      <div class="section-intro">
+        <div>
+          <h2>5 位朋友的點餐紀錄</h2>
+          <p class="muted">同畫面顯示每個人的烤串與飲料，僅可編輯自己目前選擇的身份</p>
+        </div>
+        <div id="people-filter-pills" class="people-filter-pills"></div>
+      </div>
+      <div id="people-grid" class="people-grid"></div>
+    </section>
+
+    <!-- TAB 4: GRAND SUMMARY (餐點總統整：同畫面顯示烤串＋飲料總表) -->
+    <section id="view-summary" class="tab-view">
+      <!-- Per-Person Status (Single Horizontal Row) -->
+      <div class="card-block progress-strip-card">
+        <div class="progress-strip-header">
+          <h3>5 人點餐進度</h3>
+          <span id="sum-member-progress" class="progress-count-badge">0 / 5 人</span>
+        </div>
+        <div id="summary-members-container" class="member-progress-row"></div>
+      </div>
+
+      <!-- Section A: 烤串兄弟 合併點單總表 -->
+      <div class="card-block summary-merged-card">
+        <div class="card-block-header">
+          <div>
+            <h3>🔥 烤串兄弟・合併點單總表</h3>
+            <p class="muted">依官網順序合併相同品項與調味，方便對照下單</p>
+          </div>
+        </div>
+        <div id="summary-bbq-items" class="summary-items-body"></div>
+        <div class="summary-hero summary-card-footer compact-footer">
+          <div class="footer-left-group">
+            <div class="footer-stat-inline">
+              <span class="footer-stat-label">烤串總計</span>
+              <strong id="sum-bbq-qty" class="footer-stat-val">0 份</strong>
+              <span class="footer-stat-sep">｜</span>
+              <strong id="sum-bbq-price" class="footer-stat-val primary">$0</strong>
+            </div>
+            <div id="sum-promo-banner" class="sum-promo-pill"></div>
+          </div>
+          <a id="btn-open-bbq" class="btn btn-primary btn-compact" href="#" target="_blank" rel="noopener noreferrer">🔥 前往烤串兄弟線上點餐 ↗</a>
+        </div>
+      </div>
+
+      <!-- Section B: 有飲 Youin 合併點單總表 -->
+      <div class="card-block summary-merged-card">
+        <div class="card-block-header">
+          <div>
+            <h3>🧋 有飲 Youin・合併點單總表</h3>
+            <p class="muted">依官網順序合併相同飲品、甜冰與加料</p>
+          </div>
+        </div>
+        <div id="summary-drink-items" class="summary-items-body"></div>
+        <div class="summary-hero summary-card-footer compact-footer drink-footer">
+          <div class="footer-left-group">
+            <div class="footer-stat-inline">
+              <span class="footer-stat-label">飲料總計</span>
+              <strong id="sum-drink-qty" class="footer-stat-val">0 杯</strong>
+              <span class="footer-stat-sep">｜</span>
+              <strong id="sum-drink-price" class="footer-stat-val drink-accent">$0</strong>
+            </div>
+          </div>
+          <a id="btn-open-drink" class="btn btn-drink btn-compact" href="#" target="_blank" rel="noopener noreferrer">🧋 查看有飲官方菜單 ↗</a>
+        </div>
+      </div>
+
+      <!-- Reset Action -->
+      <div class="summary-global-actions">
+        <button id="btn-reset-session" class="btn btn-danger-outline" type="button">🗑️ 清空重新開團</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Cart Bar (Menu Tabs Only) -->
+  <div id="bottom-cart-bar" class="bottom-cart-bar hidden">
+    <div class="bottom-cart-inner">
+      <div class="bottom-cart-info">
+        <span id="cart-member-badge" class="cart-member-badge">Pete</span>
+        <div class="bottom-cart-numbers">
+          <strong id="cart-my-count">餐點 0 份・飲料 0 杯</strong>
+        </div>
+      </div>
+      <div class="bottom-cart-btns">
+        <button id="btn-goto-my-orders" class="btn btn-soft-sm" type="button">我的明細</button>
+        <button id="btn-goto-summary" class="btn btn-primary-sm" type="button">全體統整 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Identity Picker (No Password!) -->
+  <div id="identity-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="identity-title">
+    <div class="modal-card identity-card">
+      <div class="identity-header">
+        <div class="identity-logo">🔥</div>
+        <h2 id="identity-title">烤串兄弟 × 有飲・點餐系統</h2>
+        <p class="muted">免密碼登入！直接點選你的名字開始點餐與點飲料</p>
+      </div>
+      <div id="identity-grid" class="identity-grid"></div>
+      <div class="identity-footer">
+        <button id="btn-peek-summary" class="btn btn-outline btn-full" type="button">🧾 先看大家的點餐總整理</button>
+        <button id="btn-close-identity" class="btn-text-sm hidden" type="button">關閉視窗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Item Customization / Drink Options / Note Modal -->
+  <div id="item-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+    <div class="modal-card item-modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="item-modal-title">餐點名稱</h3>
+          <p id="item-modal-subtitle" class="muted"></p>
+        </div>
+        <button id="btn-close-item-modal" class="btn-icon-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- BBQ Modifier Section -->
+        <div id="item-modal-modifiers" class="modifier-section hidden"></div>
+
+        <!-- Drink Customization Sections -->
+        <div id="drink-modal-sections" class="drink-modal-sections hidden">
+          <div id="drink-size-group" class="modifier-section"></div>
+          <div id="drink-teabase-group" class="modifier-section hidden"></div>
+          <div id="drink-ice-group" class="modifier-section"></div>
+          <div id="drink-sweetness-group" class="modifier-section"></div>
+          <div id="drink-toppings-group" class="modifier-section"></div>
+          <div id="drink-preview-strip" class="drink-preview-strip hidden"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="item-modal-note">備註（選填）</label>
+          <input id="item-modal-note" type="text" maxlength="50" placeholder="沒有特別需求可留空" />
+        </div>
+
+        <div class="qty-row">
+          <span>數量</span>
+          <div class="stepper lg">
+            <button id="item-qty-minus" class="stepper-btn" type="button" aria-label="減少數量">−</button>
+            <span id="item-qty-value" class="stepper-val">1</span>
+            <button id="item-qty-plus" class="stepper-btn" type="button" aria-label="增加數量">＋</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-confirm-add-item" class="btn btn-primary btn-full" type="button">
+          加入 <span id="confirm-member-name"></span> 的點單・<span id="confirm-item-price">$0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Confirm Dialog (Password-Protected Reset) -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card confirm-card">
+      <h3 id="confirm-title">確認操作</h3>
+      <p id="confirm-message" class="muted"></p>
+      <div class="form-group reset-pw-group">
+        <label for="reset-password-input">管理密碼</label>
+        <input id="reset-password-input" type="password" inputmode="numeric" maxlength="10" placeholder="請輸入管理密碼" autocomplete="off" />
+        <p id="reset-password-error" class="form-error hidden"></p>
+      </div>
+      <div class="confirm-actions">
+        <button id="btn-confirm-cancel" class="btn btn-outline" type="button">取消</button>
+        <button id="btn-confirm-ok" class="btn btn-danger" type="button">確定清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

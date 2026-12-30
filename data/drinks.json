@@ -1,0 +1,601 @@
+{
+  "store": {
+    "id": "drink",
+    "name": "有飲 Youin",
+    "shortName": "有飲",
+    "icon": "🧋",
+    "url": "https://www.youindrink.com/pages/menu",
+    "businessHours": "中杯 M 500ml・大杯 L 660ml（溫熱飲僅做中杯）",
+    "promotions": []
+  },
+  "sweetnessOptions": ["全糖", "七分糖", "五分糖", "三分糖", "一分糖", "無糖"],
+  "iceOptions": {
+    "both": ["正常冰", "少冰", "微冰", "去冰", "溫飲(中杯)", "熱飲(中杯)"],
+    "iceOnly": ["正常冰", "少冰", "微冰", "去冰"],
+    "latteMinMicro": ["正常冰", "少冰", "微冰", "溫飲(中杯)", "熱飲(中杯)"],
+    "fixed": ["冰量固定"],
+    "fixedWithHot": ["冰量固定", "溫飲(中杯)", "熱飲(中杯)"]
+  },
+  "toppings": [
+    { "id": "t_boba", "name": "珍珠", "price": 10 },
+    { "id": "t_konjac", "name": "寒天纖果", "price": 15 },
+    { "id": "t_oats", "name": "蜜燕麥", "price": 15 },
+    { "id": "t_mochi", "name": "椪糖Q粿", "price": 15 },
+    { "id": "t_jelly", "name": "椪糖凍", "price": 15 }
+  ],
+  "categories": [
+    {
+      "id": 9001,
+      "name": "期間限定・開心好時光",
+      "icon": "✨",
+      "items": [
+        {
+          "id": 90101,
+          "name": "HERSHEY'S 好時可可歐蕾",
+          "subtitle": "可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 70 },
+            { "key": "L", "label": "大杯(L)", "price": 80 }
+          ],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90102,
+          "name": "HERSHEY'S 開心果可可歐蕾",
+          "subtitle": "可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 85 },
+            { "key": "L", "label": "大杯(L)", "price": 95 }
+          ],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90103,
+          "name": "開心果奶霜椰椰",
+          "subtitle": "限中杯・限冰飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 85 }
+          ],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90104,
+          "name": "開心果奶奶",
+          "subtitle": "大杯・+$10 可升級鮮奶茶",
+          "sizes": [
+            { "key": "L", "label": "大杯(L)", "price": 65 },
+            { "key": "L_LATTE", "label": "升級鮮奶茶(L)", "price": 75 }
+          ],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90105,
+          "name": "開心果奶霜茶",
+          "subtitle": "大杯・限冰飲・可選茶底",
+          "sizes": [
+            { "key": "L", "label": "大杯(L)", "price": 75 }
+          ],
+          "teaBases": ["紅茶", "四季春", "烏龍茶", "穀物茶"],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9002,
+      "name": "來拎茶啦",
+      "icon": "🍵",
+      "items": [
+        {
+          "id": 90201,
+          "name": "古早味憨厚紅茶",
+          "subtitle": "推薦・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 35 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90202,
+          "name": "斯里蘭卡醇紅茶",
+          "subtitle": "大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 40 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90203,
+          "name": "尚青四季春茶",
+          "subtitle": "推薦・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 40 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90204,
+          "name": "醇焙烏龍茶",
+          "subtitle": "大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 40 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90205,
+          "name": "焙香黃金穀物茶",
+          "subtitle": "推薦・無咖啡因・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 40 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9003,
+      "name": "拎涼欸果茶",
+      "icon": "🍋",
+      "items": [
+        {
+          "id": 90301,
+          "name": "蜜香檸檬四季春",
+          "subtitle": "推薦・大杯・限冰飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 65 }],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90302,
+          "name": "多肉鳳梨焙烏龍",
+          "subtitle": "大杯・限冰飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 65 }],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90303,
+          "name": "蜜釀蘋果四季",
+          "subtitle": "推薦・大杯・限冰飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 65 }],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90304,
+          "name": "台灣柳丁四季",
+          "subtitle": "推薦・大杯・限冰飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 70 }],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90305,
+          "name": "炎炎夏日水果茶",
+          "subtitle": "大杯・可做熱飲（熱飲僅做中杯）",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 75 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9004,
+      "name": "金勾意奶茶",
+      "icon": "🧋",
+      "items": [
+        {
+          "id": 90401,
+          "name": "古早味憨厚奶茶",
+          "subtitle": "推薦・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 45 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90402,
+          "name": "斯里蘭卡厚奶茶",
+          "subtitle": "大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 50 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90403,
+          "name": "尚青四季奶茶",
+          "subtitle": "大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 50 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90404,
+          "name": "醇焙烏龍奶茶",
+          "subtitle": "推薦・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 50 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90405,
+          "name": "焙香穀物奶茶",
+          "subtitle": "無咖啡因・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 50 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90406,
+          "name": "珍珠奶茶爆擊",
+          "subtitle": "推薦・含料・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 50 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90407,
+          "name": "小時候ㄟ麵茶奶茶",
+          "subtitle": "推薦・無咖啡因・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 60 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90408,
+          "name": "濃萃可可奶茶",
+          "subtitle": "大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 65 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9005,
+      "name": "有影真功夫優格飲",
+      "icon": "🍓",
+      "items": [
+        {
+          "id": 90501,
+          "name": "粉紅泡泡草莓優優",
+          "subtitle": "招牌推薦・中杯・限冰飲・糖冰固定・無咖啡因",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 80 }],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90502,
+          "name": "臉紅紅蘋果優優",
+          "subtitle": "中杯・限冰飲・糖冰固定・無咖啡因",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 75 }],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90503,
+          "name": "台灣囡仔鳳梨優優",
+          "subtitle": "中杯・限冰飲・糖冰固定・無咖啡因",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 75 }],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90504,
+          "name": "酸甘甜百香果優優",
+          "subtitle": "中杯・限冰飲・糖冰固定・無咖啡因",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 75 }],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90505,
+          "name": "咔滋咔滋椪糖優優",
+          "subtitle": "招牌推薦・中杯・限冰飲・糖冰固定・無咖啡因",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 70 }],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9006,
+      "name": "懷舊椪糖",
+      "icon": "🍯",
+      "items": [
+        {
+          "id": 90601,
+          "name": "焦香椪糖紅茶",
+          "subtitle": "推薦・大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 45 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90602,
+          "name": "焦香椪糖四季春",
+          "subtitle": "大杯・可做冷熱飲・可選茶底",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 50 }],
+          "teaBases": ["四季春", "烏龍茶", "穀物茶"],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90603,
+          "name": "焦香椪糖奶茶",
+          "subtitle": "大杯・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 60 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90604,
+          "name": "焦香椪糖鮮奶茶",
+          "subtitle": "糖冰固定・可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 65 },
+            { "key": "L", "label": "大杯(L)", "price": 80 }
+          ],
+          "iceMode": "fixedWithHot",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90605,
+          "name": "椪糖粿鮮奶茶",
+          "subtitle": "推薦・含料・限冰飲・糖冰固定",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 65 },
+            { "key": "L", "label": "大杯(L)", "price": 80 }
+          ],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90606,
+          "name": "椪糖凍鮮奶茶",
+          "subtitle": "含料・限冰飲・糖冰固定",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 65 },
+            { "key": "L", "label": "大杯(L)", "price": 80 }
+          ],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90607,
+          "name": "椪糖冰淇淋紅茶",
+          "subtitle": "推薦・大杯・限冰飲・可選茶底",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 70 }],
+          "teaBases": ["紅茶", "四季春", "烏龍茶", "穀物茶"],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90608,
+          "name": "椪糖奶霜紅茶",
+          "subtitle": "推薦・大杯・限冰飲・可選茶底",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 75 }],
+          "teaBases": ["紅茶", "四季春", "烏龍茶", "穀物茶"],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9007,
+      "name": "渾厚鮮奶小鎮",
+      "icon": "🥛",
+      "items": [
+        {
+          "id": 90701,
+          "name": "憨厚紅茶鮮奶茶",
+          "subtitle": "推薦・冰量最低微冰・可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 55 },
+            { "key": "L", "label": "大杯(L)", "price": 65 }
+          ],
+          "iceMode": "latteMinMicro",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90702,
+          "name": "斯里蘭卡鮮奶茶",
+          "subtitle": "冰量最低微冰・可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 60 },
+            { "key": "L", "label": "大杯(L)", "price": 70 }
+          ],
+          "iceMode": "latteMinMicro",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90703,
+          "name": "尚青四季鮮奶茶",
+          "subtitle": "冰量最低微冰・可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 60 },
+            { "key": "L", "label": "大杯(L)", "price": 70 }
+          ],
+          "iceMode": "latteMinMicro",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90704,
+          "name": "醇焙烏龍鮮奶茶",
+          "subtitle": "推薦・冰量最低微冰・可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 60 },
+            { "key": "L", "label": "大杯(L)", "price": 70 }
+          ],
+          "iceMode": "latteMinMicro",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90705,
+          "name": "焙香穀物鮮奶茶",
+          "subtitle": "無咖啡因・冰量最低微冰・可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 60 },
+            { "key": "L", "label": "大杯(L)", "price": 70 }
+          ],
+          "iceMode": "latteMinMicro",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90706,
+          "name": "黑糖珍珠鮮奶茶",
+          "subtitle": "含料・大杯・冰量最低微冰・可做冷熱飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 70 }],
+          "iceMode": "latteMinMicro",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90707,
+          "name": "醇濃可可鮮奶",
+          "subtitle": "推薦・可做冷熱飲",
+          "sizes": [
+            { "key": "M", "label": "中杯(M)", "price": 65 },
+            { "key": "L", "label": "大杯(L)", "price": 75 }
+          ],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90708,
+          "name": "草莓可可鮮奶",
+          "subtitle": "中杯・可做冷熱飲",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 65 }],
+          "iceMode": "both",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90709,
+          "name": "燕麥可可鮮奶",
+          "subtitle": "推薦・含料・中杯・糖量固定・可做冷熱飲",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 65 }],
+          "iceMode": "both",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        },
+        {
+          "id": 90710,
+          "name": "珍珠鮮奶",
+          "subtitle": "無咖啡因・含料・中杯・限冰飲・糖冰固定",
+          "sizes": [{ "key": "M", "label": "中杯(M)", "price": 70 }],
+          "iceMode": "fixed",
+          "sweetnessFixed": true,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9008,
+      "name": "厚道乳香奶霜",
+      "icon": "☁️",
+      "items": [
+        {
+          "id": 90801,
+          "name": "玫瑰鹽奶霜紅茶",
+          "subtitle": "大杯・限冰飲・可選茶底",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 70 }],
+          "teaBases": ["紅茶", "四季春", "烏龍茶", "穀物茶"],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90802,
+          "name": "醇濃可可奶霜",
+          "subtitle": "大杯・限冰飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 80 }],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        },
+        {
+          "id": 90803,
+          "name": "草莓可可奶霜",
+          "subtitle": "推薦・大杯・限冰飲",
+          "sizes": [{ "key": "L", "label": "大杯(L)", "price": 80 }],
+          "iceMode": "iceOnly",
+          "sweetnessFixed": false,
+          "allowToppings": true
+        }
+      ]
+    },
+    {
+      "id": 9009,
+      "name": "單品與鮮乳",
+      "icon": "🛍️",
+      "items": [
+        {
+          "id": 90901,
+          "name": "椪糖脆脆",
+          "subtitle": "單點",
+          "sizes": [{ "key": "ONE", "label": "單份", "price": 20 }],
+          "isRetail": true
+        },
+        {
+          "id": 90902,
+          "name": "咔滋椪糖酥",
+          "subtitle": "盒裝零食",
+          "sizes": [
+            { "key": "S", "label": "小 110g", "price": 188 },
+            { "key": "BIG", "label": "大 225g", "price": 358 }
+          ],
+          "isRetail": true
+        },
+        {
+          "id": 90903,
+          "name": "有飲の牛奶 936ml",
+          "subtitle": "100% 台灣在地鮮乳",
+          "sizes": [{ "key": "BOTTLE", "label": "瓶裝 936ml", "price": 88 }],
+          "isRetail": true
+        }
+      ]
+    }
+  ]
+}

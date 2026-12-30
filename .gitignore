@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+data/orders.json
+data/orders.json.tmp.*
+*.log

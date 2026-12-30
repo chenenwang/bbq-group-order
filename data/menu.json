@@ -1,0 +1,912 @@
+{
+  "store": {
+    "name": "烤串兄弟",
+    "terminalId": "DMCK0171901",
+    "url": "https://www.scdmc.com.tw:8989/mobile/index.do?terminalId=DMCK0171901&token=548636acf741cdf3#/",
+    "businessHours": "週二至週日 17:00–00:30（每週一公休）",
+    "bannerPromotion": "滿額好禮：滿額 $300 送蒜香椒鹽炸豆干一份、滿額 $500 送雙倍蒜香椒鹽炸豆干（不可累贈）",
+    "promotions": [
+      { "threshold": 300, "reward": "送蒜香椒鹽炸豆干一份" },
+      { "threshold": 500, "reward": "送雙倍蒜香椒鹽炸豆干" }
+    ],
+    "logoImageUrl": "https://www.scdmc.com.tw:8989/images/202512280413a5c898de-6aa6-4efd-944a-d6f92dc1e953.jpg",
+    "lineOfficialAccount": "@451urifz"
+  },
+  "members": [
+    { "id": "Pete", "name": "Pete", "short": "P", "color": "#E05A2B" },
+    { "id": "莊妹", "name": "莊妹", "short": "莊", "color": "#D94862" },
+    { "id": "阿龍", "name": "阿龍", "short": "龍", "color": "#1E8E7E" },
+    { "id": "大吉", "name": "大吉", "short": "吉", "color": "#C78316" },
+    { "id": "宸恩", "name": "宸恩", "short": "恩", "color": "#4A67C7" }
+  ],
+  "categories": [
+    {
+      "id": 3900,
+      "name": "優惠與主打",
+      "icon": "🔥",
+      "items": [
+        {
+          "id": 31417,
+          "name": "兄弟香酥雞排",
+          "price": 85,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260812230509888414-6c89-4512-8f29-a3c15512b185.png",
+          "modifiers": []
+        },
+        {
+          "id": 31422,
+          "name": "兄弟醬烤雞排",
+          "price": 95,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202608122305b1ee4799-33bc-4b67-8ffe-6b923fa66747.png",
+          "modifiers": []
+        },
+        {
+          "id": 27500,
+          "name": "無骨鹽酥雞(配料請選作法)",
+          "price": 65,
+          "subtitle": "配料請選作法",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026011521136bfb1cc5-f9e4-4b3b-a1a0-e10b2bc5e7dd.png",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12549, "name": "生蒜片+九層塔", "extraPrice": 0 },
+                { "id": 12555, "name": "只要九層塔", "extraPrice": 0 },
+                { "id": 12554, "name": "只要生蒜片", "extraPrice": 0 },
+                { "id": 12550, "name": "完全不要配料", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 31960,
+          "name": "雙倍無骨鹽酥雞(配料請選作法)",
+          "price": 110,
+          "subtitle": "原價$130",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026011521136bfb1cc5-f9e4-4b3b-a1a0-e10b2bc5e7dd.png",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12549, "name": "生蒜片+九層塔", "extraPrice": 0 },
+                { "id": 12555, "name": "只要九層塔", "extraPrice": 0 },
+                { "id": 12554, "name": "只要生蒜片", "extraPrice": 0 },
+                { "id": 12550, "name": "完全不要配料", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 37003,
+          "name": "糯米腸2串",
+          "price": 60,
+          "subtitle": "原價$70",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510324cb0497e-3f3f-4196-b98b-987a721956bb.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 32783,
+          "name": "醬燒雞柳3串",
+          "price": 100,
+          "subtitle": "原價$135",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202608132332cfdc198d-d9d2-4060-89aa-8532134bbeaf.png",
+          "modifiers": []
+        },
+        {
+          "id": 36096,
+          "name": "醬烤雞翅3支",
+          "price": 100,
+          "subtitle": "原價$120",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202610062234aadab11a-a244-4976-9db3-c170b5f9dc77.png",
+          "modifiers": []
+        },
+        {
+          "id": 35796,
+          "name": "番茄牛五花2串",
+          "price": 75,
+          "subtitle": "原價$100",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20261211210524b16eca-e98d-477a-9799-3d99b3e7a00a.png",
+          "modifiers": []
+        },
+        {
+          "id": 32443,
+          "name": "豆干2串",
+          "price": 40,
+          "subtitle": "原價$50",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151033d13f8f6e-3f2e-4a49-8af2-4e9abef14990.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 32792,
+          "name": "百頁豆腐2串",
+          "price": 40,
+          "subtitle": "原價$50",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202606281725bdbc5b61-8e34-4f1f-bb08-ac5374141137.png",
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "id": 2854,
+      "name": "串燒專區",
+      "icon": "🍢",
+      "items": [
+        {
+          "id": 28719,
+          "name": "鑫鑫腸1串",
+          "price": 20,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20251215103667b5fe73-44c0-4937-938b-fd9011cc518d.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 29361,
+          "name": "百頁豆腐1串",
+          "price": 25,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202606281725bdbc5b61-8e34-4f1f-bb08-ac5374141137.png",
+          "modifiers": []
+        },
+        {
+          "id": 23619,
+          "name": "豆干1串",
+          "price": 25,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151033d13f8f6e-3f2e-4a49-8af2-4e9abef14990.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23622,
+          "name": "圓甜不辣1串",
+          "price": 30,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151035d426b35d-51a2-416a-9415-10913aa9eb86.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23610,
+          "name": "豬血糕1串",
+          "price": 30,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202607041920c5c3ea60-35d7-4176-85a5-2db4f62381be.png",
+          "modifiers": []
+        },
+        {
+          "id": 23616,
+          "name": "糯米腸1串",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510324cb0497e-3f3f-4196-b98b-987a721956bb.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23608,
+          "name": "招牌腐皮1串",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510331d77a8cd-fc3f-4b31-91cb-4446020ffece.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31068,
+          "name": "巧達乳酪大熱狗1支",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510328ae7400b-06df-488f-9ce8-65aad4268988.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31073,
+          "name": "烤香腸1串",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510335d12c678-405e-4a4d-b77b-49c307bb6602.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31036,
+          "name": "酥脆肥腸1串",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510345fc34ed3-1b57-477d-b7ca-beeb89248e4c.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 27506,
+          "name": "沙嗲豬1串",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20251215103344181e4a-6de5-4102-91bf-82073dc311e1.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 29249,
+          "name": "豬五花1串",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151035c2108d3b-68d8-46b7-8465-268b32c64c92.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23611,
+          "name": "豬蔥捲1串",
+          "price": 45,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20261220212870916172-ad02-4afd-ad8f-a5036182546b.png",
+          "modifiers": []
+        },
+        {
+          "id": 31463,
+          "name": "培根麻糬1串",
+          "price": 45,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026050319389514e52b-78f8-4c08-bda2-6bae6544a759.png",
+          "modifiers": []
+        },
+        {
+          "id": 34772,
+          "name": "培根金針菇1串",
+          "price": 45,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202612161838ae0eeb4d-9258-4c37-a554-7f435ef8c535.png",
+          "modifiers": []
+        },
+        {
+          "id": 36796,
+          "name": "培根蔥捲1串",
+          "price": 45,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20261213171403e340e2-0eb6-49bc-8510-69f9e16e4138.png",
+          "modifiers": []
+        },
+        {
+          "id": 36167,
+          "name": "番茄牛五花1串",
+          "price": 50,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20261211210524b16eca-e98d-477a-9799-3d99b3e7a00a.png",
+          "modifiers": []
+        },
+        {
+          "id": 36704,
+          "name": "牛五花蔥捲1串",
+          "price": 50,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202611281629b58da70a-d4a8-448d-a861-d58d8acc1023.png",
+          "modifiers": []
+        },
+        {
+          "id": 28164,
+          "name": "牛五花1串",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151032482dfdc2-2bac-4074-b748-e5d212889f1a.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 36097,
+          "name": "醬烤雞翅1支",
+          "price": 35,
+          "subtitle": "原價$40",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202610062234aadab11a-a244-4976-9db3-c170b5f9dc77.png",
+          "modifiers": []
+        },
+        {
+          "id": 23614,
+          "name": "雞屁股1串",
+          "price": 40,
+          "subtitle": "依雞屁股大小一串4或5顆",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151036e7231eb3-8c0e-4f99-b1b2-5513090832b3.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 32782,
+          "name": "醬燒雞柳1串",
+          "price": 45,
+          "subtitle": "無骨大口吃肉",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202608132332cfdc198d-d9d2-4060-89aa-8532134bbeaf.png",
+          "modifiers": []
+        },
+        {
+          "id": 23613,
+          "name": "雞皮1串",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510362537f96b-7a53-41ed-9151-7bbc70d6bf05.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23612,
+          "name": "雞心1串",
+          "price": 40,
+          "subtitle": "剖開的雞心",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202605022045d6bb75f0-2f1a-4a4b-a25d-f9cf04b5efa0.png",
+          "modifiers": []
+        },
+        {
+          "id": 32258,
+          "name": "櫻桃鴨肉1串",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510368991d21d-fa23-4f6e-bcea-faf83b2905b5.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31454,
+          "name": "羊肋條1串",
+          "price": 45,
+          "subtitle": "有筋較有嚼勁",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202605031938075cb9fe-d8ff-41bc-944c-8b0ae8e65dc4.png",
+          "modifiers": []
+        },
+        {
+          "id": 23617,
+          "name": "羊五花1串",
+          "price": 30,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151032f71a88d3-c028-4aab-8244-c6e7afcf0d1b.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31448,
+          "name": "花枝鑲油條1串",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202605031938dddb3b5c-a373-40f0-8b57-b0b9f2205661.png",
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "id": 4002,
+      "name": "百搭小品",
+      "icon": "🍡",
+      "items": [
+        {
+          "id": 31430,
+          "name": "花生糖心湯圓",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026020420295fb73e34-54e2-4f06-bc1f-0775eaf57c6a.png",
+          "modifiers": []
+        },
+        {
+          "id": 36036,
+          "name": "花生吉拿棒",
+          "price": 35,
+          "subtitle": "一份2支",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260920212839baa9df-1df6-4cc2-920e-9f31823e3213.png",
+          "modifiers": []
+        },
+        {
+          "id": 32316,
+          "name": "花生麻糬糰子1串",
+          "price": 35,
+          "subtitle": "軟軟QQ",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202603011817bfc76f40-90e6-4ba5-b484-db43b85631ae.png",
+          "modifiers": []
+        },
+        {
+          "id": 31007,
+          "name": "花生烤麻糬",
+          "price": 35,
+          "subtitle": "外酥內軟有層次",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151034589cf9de-b5f7-41e0-bbfe-5eab00814dc5.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31015,
+          "name": "焦糖烤麻糬",
+          "price": 35,
+          "subtitle": "外酥內軟有層次",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151034fd67efa8-b393-4b67-aba0-08abf20058ac.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 35692,
+          "name": "煉乳銀絲卷2顆",
+          "price": 40,
+          "subtitle": "外酥內鬆軟",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026082021452823297b-478b-4776-a184-be954258bd0d.png",
+          "modifiers": []
+        },
+        {
+          "id": 32784,
+          "name": "椒鹽銀絲卷2顆",
+          "price": 35,
+          "subtitle": "外酥內鬆軟",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260724003163b337d9-6516-4fb5-bbfd-a78ca95302a1.png",
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "id": 2853,
+      "name": "蔬菜專區",
+      "icon": "🥦",
+      "items": [
+        {
+          "id": 35627,
+          "name": "四季豆1串",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026081222415887fd9b-7560-4ba2-a903-f7b238a4959a.png",
+          "modifiers": []
+        },
+        {
+          "id": 23607,
+          "name": "櫛瓜1串",
+          "price": 35,
+          "subtitle": "櫛瓜大小會有片數差異",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510353897121d-3789-48d1-b86b-56088ae485ca.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23620,
+          "name": "青椒1串",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151033515ad959-62b5-4d18-8743-1d5d54d917b7.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23618,
+          "name": "杏鮑菇1串",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151032fa7a3e70-a6b9-4603-8377-a753fc9151dd.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23621,
+          "name": "香菇1串",
+          "price": 35,
+          "subtitle": "香菇大小會有顆數差異",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20251215103317c66e3a-b8da-41de-8ed9-70edb8778674.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 34582,
+          "name": "糯米椒1串",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260613165484263a47-be7c-41aa-845a-c6b05a4f604d.png",
+          "modifiers": []
+        },
+        {
+          "id": 34342,
+          "name": "椒鹽四季豆",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202606032032a0207180-4983-4d00-bcfd-1e443004ae71.png",
+          "modifiers": []
+        },
+        {
+          "id": 31028,
+          "name": "烤金黃甜玉米",
+          "price": 80,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20251215103318238cfc-076c-4c9d-afd3-041841bbd60f.jpg",
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "id": 3396,
+      "name": "炸物專區",
+      "icon": "🍟",
+      "items": [
+        {
+          "id": 36013,
+          "name": "炸芋籤",
+          "price": 30,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026091718356d8bf4ba-05f4-41f9-99c3-fcc1ef133a8a.png",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12379, "name": "灑胡椒粉", "extraPrice": 0 },
+                { "id": 12649, "name": "灑漢方焦糖粉", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 35838,
+          "name": "蒜香椒鹽炸豆干",
+          "price": 30,
+          "subtitle": "固定會加蒜片，不加請選作法",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260902224395bb7af4-1bae-461e-bd09-7baa74c0fdcf.png",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12385, "name": "附生蒜片", "extraPrice": 0 },
+                { "id": 12386, "name": "不需蒜片", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 27502,
+          "name": "炸甜不辣",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151033a84bc9b5-0fc0-41aa-8fbe-0fa8e93e169e.jpg",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12379, "name": "灑胡椒粉", "extraPrice": 0 },
+                { "id": 12649, "name": "灑漢方焦糖粉", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 34359,
+          "name": "炸百頁豆腐",
+          "price": 30,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260604231331e93b49-437b-4249-acda-b52a85020fd4.png",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12379, "name": "灑胡椒粉", "extraPrice": 0 },
+                { "id": 12649, "name": "灑漢方焦糖粉", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 27501,
+          "name": "炸米血",
+          "price": 30,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151033dfac45b2-f999-48ef-91a9-5e8d1b56b46d.jpg",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12379, "name": "灑胡椒粉", "extraPrice": 0 },
+                { "id": 12649, "name": "灑漢方焦糖粉", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 35210,
+          "name": "炸台南大扁",
+          "price": 30,
+          "subtitle": "酥脆口感魚漿味濃郁",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202608132015ddfef40f-9bcb-4e39-a43b-1bd762110ec2.png",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12385, "name": "附生蒜片", "extraPrice": 0 },
+                { "id": 12386, "name": "不需蒜片", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 32052,
+          "name": "炸雞皮",
+          "price": 35,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151033c6f4842c-0311-4bbe-99c7-85d6d65d5ddc.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 30947,
+          "name": "炸細薯",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510336c209a5e-bafe-4005-b624-b4bbca21eace.jpg",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12379, "name": "灑胡椒粉", "extraPrice": 0 },
+                { "id": 12648, "name": "灑梅粉", "extraPrice": 0 },
+                { "id": 12378, "name": "附番茄醬包", "extraPrice": 0 },
+                { "id": 12380, "name": "不需調味", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 27503,
+          "name": "炸脆薯",
+          "price": 40,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20251215103364208a90-2d48-4094-bbd4-22a9a2d72dd4.jpg",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12379, "name": "灑胡椒粉", "extraPrice": 0 },
+                { "id": 12648, "name": "灑梅粉", "extraPrice": 0 },
+                { "id": 12378, "name": "附番茄醬包", "extraPrice": 0 },
+                { "id": 12380, "name": "不需調味", "extraPrice": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 31955,
+          "name": "炸地瓜薯條",
+          "price": 45,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202603190115b5e7a4ff-ef82-4d00-8482-d014e4b0a5f9.png",
+          "modifiers": [
+            {
+              "groupId": "4406",
+              "groupName": "調味",
+              "required": false,
+              "options": [
+                { "id": 12379, "name": "灑胡椒粉", "extraPrice": 0 },
+                { "id": 12648, "name": "灑梅粉", "extraPrice": 0 },
+                { "id": 12378, "name": "附番茄醬包", "extraPrice": 0 },
+                { "id": 12380, "name": "不需調味", "extraPrice": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2852,
+      "name": "海鮮專區",
+      "icon": "🦑",
+      "items": [
+        {
+          "id": 29250,
+          "name": "烤挪威薄鹽鯖魚",
+          "price": 120,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151034aa185590-0d70-4075-9bfc-cfe3781c57b2.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 29251,
+          "name": "烤阿根廷鮮魷魚",
+          "price": 145,
+          "subtitle": "會剪成小塊裝袋",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151034aac1d914-6c6c-4e60-916e-2aef2d8be6c7.jpg",
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "id": 2855,
+      "name": "飲料啤酒",
+      "icon": "🍺",
+      "items": [
+        {
+          "id": 36518,
+          "name": "可口可樂250ml",
+          "price": 15,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20261109013407e482b9-4d4e-47e5-a3c6-bc460b10bb09.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 36519,
+          "name": "雪碧250ml",
+          "price": 15,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20261109013474472eff-9510-4efc-a400-1388d1988ff5.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 23839,
+          "name": "可樂330ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026081119229c8e3a54-f74a-49f3-b09f-536e83c843e0.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 32812,
+          "name": "零卡可樂330ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260811192285c34d51-3faf-4640-a755-73bb9d609f14.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 34996,
+          "name": "雪碧330ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202608111922db1fc91b-c3cd-4e77-af13-75f7d0a18624.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 36517,
+          "name": "可口可樂600ml",
+          "price": 30,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202611090125177fb4d8-eec6-4fa4-bef3-908fda0ef93a.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 35866,
+          "name": "零卡可樂600ml",
+          "price": 30,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260903194577d0928b-71da-4655-b39b-2b567508e3a5.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 35867,
+          "name": "雪碧600ml",
+          "price": 30,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026090319454147c3a7-47d6-4ce5-910a-8820d7d5120f.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31370,
+          "name": "美粒果蘋果汁315ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202608111922c72b25f2-40ed-4d96-83cb-1c870db552d6.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31373,
+          "name": "美粒果綜合果汁315ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20260811192269fce097-8fd0-4325-bcaf-867c6d3b0b3e.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 31870,
+          "name": "水森活純淨水575ml",
+          "price": 15,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026111721048affae9d-4a5d-423d-8116-08d675c92d79.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 36138,
+          "name": "原萃麥茶(無糖) 600ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026100916481e628ddd-359d-4407-aba0-3d9ea86a6761.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 36600,
+          "name": "原萃日式玄米綠茶600ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026111720579043c16d-cdbd-46a4-8542-ae1b1dd686fe.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 36601,
+          "name": "御茶園台灣金萱烏龍茶590ml",
+          "price": 25,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20261117205946db0027-fd95-4e5a-82b2-baefd1f57a38.png",
+          "modifiers": []
+        },
+        {
+          "id": 28102,
+          "name": "金牌啤酒330ml",
+          "price": 80,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202504011518d6591cd0-9ef6-4b55-833b-c92fffb82fb6.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 32482,
+          "name": "金牌啤酒330ml x 4",
+          "price": 240,
+          "subtitle": "買三送一",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2026031117246f26ce14-3088-4659-aeba-f27751141b43.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 28101,
+          "name": "百威啤酒330ml",
+          "price": 90,
+          "subtitle": "請自取",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025040115188c8e0544-8905-4e11-aed2-0b6d600e6991.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 32483,
+          "name": "百威啤酒330ml x 4",
+          "price": 270,
+          "subtitle": "買三送一",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202603111724c0e454a7-cedf-41f6-9cb5-96f6693b5aac.jpg",
+          "modifiers": []
+        }
+      ]
+    },
+    {
+      "id": 2895,
+      "name": "調味專區",
+      "icon": "🌶️",
+      "items": [
+        {
+          "id": 31040,
+          "name": "生蒜片一份(約10g)",
+          "price": 5,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202512151035f456fe39-6fd0-4fae-9ece-1b744606aa3b.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 36516,
+          "name": "辣椒細粉一包(5g)",
+          "price": 0,
+          "subtitle": "會辣的辣粉",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/202611090117fbb5361d-4229-4b82-9d4b-ff885b2e02d7.png",
+          "modifiers": []
+        },
+        {
+          "id": 24105,
+          "name": "特製辣粉一包(5g)",
+          "price": 0,
+          "subtitle": "很香也有點辣",
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510341be2379e-3c31-4d84-b4ac-881e9c4f100a.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 29536,
+          "name": "漢方焦糖風味粉一包(5g)",
+          "price": 0,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/2025121510350a2fae9c-fc48-4d50-b662-68dca19360de.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 24107,
+          "name": "特製青花椒粉一包(5g)",
+          "price": 0,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20251215103426b237db-1ef6-4b65-804a-a1127a305dfa.jpg",
+          "modifiers": []
+        },
+        {
+          "id": 24104,
+          "name": "特製孜然粉一包(5g)",
+          "price": 0,
+          "subtitle": null,
+          "imageUrl": "https://www.scdmc.com.tw:8989/images/20251215103434e68fbf-1fd9-4393-bf33-6d821f8a3488.jpg",
+          "modifiers": []
+        }
+      ]
+    }
+  ]
+}

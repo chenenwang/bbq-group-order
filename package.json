@@ -1,0 +1,12 @@
+{
+  "name": "bbq-group-order",
+  "version": "1.0.0",
+  "description": "烤串兄弟 5人朋友點餐紀錄與統整系統（Pete、莊妹、阿龍、大吉、宸恩）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=10.0.0"
+  }
+}
