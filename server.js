@@ -1,6 +1,7 @@
 'use strict';
 
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
@@ -9,6 +10,12 @@ const crypto = require('crypto');
 const PORT = parseInt(process.env.PORT, 10) || 3456;
 const HOST = process.env.HOST || '0.0.0.0';
 const RESET_PASSWORD = process.env.RESET_PASSWORD || '0515';
+
+// Optional Upstash Redis REST cloud persistence (zero dependencies)
+const UPSTASH_URL = (process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/+$/, '');
+const UPSTASH_TOKEN = (process.env.UPSTASH_REDIS_REST_TOKEN || '').trim();
+const UPSTASH_KEY = (process.env.UPSTASH_REDIS_KEY || 'bbq_group_order:state:v1').trim();
+const USE_CLOUD_STORAGE = Boolean(UPSTASH_URL && UPSTASH_TOKEN);
 
 const DATA_DIR = path.join(__dirname, 'data');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -119,56 +126,202 @@ function normalizeMembersObj(rawMembers) {
   return out;
 }
 
-function loadState() {
+function normalizeParsedState(parsed) {
+  const normalized = {
+    version: typeof parsed.version === 'number' ? parsed.version : 1,
+    updatedAt: parsed.updatedAt || new Date().toISOString(),
+    stores: {
+      bbq: { members: createEmptyMembersObj() },
+      drink: { members: createEmptyMembersObj() }
+    }
+  };
+
+  if (parsed.stores && typeof parsed.stores === 'object') {
+    STORE_IDS.forEach(function (sid) {
+      const rawStore = parsed.stores[sid];
+      normalized.stores[sid] = {
+        members: normalizeMembersObj(rawStore && rawStore.members)
+      };
+    });
+  } else if (parsed.members && typeof parsed.members === 'object') {
+    normalized.stores.bbq = { members: normalizeMembersObj(parsed.members) };
+  }
+
+  return normalized;
+}
+
+function loadLocalState() {
   try {
     if (fs.existsSync(ORDERS_FILE)) {
       const raw = fs.readFileSync(ORDERS_FILE, 'utf8');
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
-        const migrated = {
-          version: typeof parsed.version === 'number' ? parsed.version : 1,
-          updatedAt: parsed.updatedAt || new Date().toISOString(),
-          stores: {
-            bbq: { members: createEmptyMembersObj() },
-            drink: { members: createEmptyMembersObj() }
-          }
-        };
-
-        if (parsed.stores && typeof parsed.stores === 'object') {
-          STORE_IDS.forEach(function (sid) {
-            const rawStore = parsed.stores[sid];
-            migrated.stores[sid] = {
-              members: normalizeMembersObj(rawStore && rawStore.members)
-            };
-          });
-        } else if (parsed.members && typeof parsed.members === 'object') {
-          // Seamless migration from single-store orders.json
-          migrated.stores.bbq = { members: normalizeMembersObj(parsed.members) };
-        }
-
-        saveState(migrated);
+        const migrated = normalizeParsedState(parsed);
+        saveLocalState(migrated);
         return migrated;
       }
     }
   } catch (err) {
-    console.error('[orders] Failed to load existing orders.json, initializing fresh state:', err.message);
+    console.error('[orders] Failed to load local orders.json:', err.message);
   }
   const initial = createEmptyState();
-  saveState(initial);
+  saveLocalState(initial);
   return initial;
 }
 
-function saveState(nextState) {
-  const dir = path.dirname(ORDERS_FILE);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+function saveLocalState(nextState) {
+  try {
+    const dir = path.dirname(ORDERS_FILE);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    const tmpFile = ORDERS_FILE + '.tmp.' + process.pid;
+    fs.writeFileSync(tmpFile, JSON.stringify(nextState, null, 2), 'utf8');
+    fs.renameSync(tmpFile, ORDERS_FILE);
+  } catch (err) {
+    console.error('[orders] Local file save warning:', err.message);
   }
-  const tmpFile = ORDERS_FILE + '.tmp.' + process.pid;
-  fs.writeFileSync(tmpFile, JSON.stringify(nextState, null, 2), 'utf8');
-  fs.renameSync(tmpFile, ORDERS_FILE);
 }
 
-let state = loadState();
+// Upstash Redis REST API client (POST JSON command array)
+function upstashCommand(commandArray) {
+  return new Promise(function (resolve, reject) {
+    const parsed = url.parse(UPSTASH_URL);
+    const isHttps = parsed.protocol !== 'http:';
+    const transport = isHttps ? https : http;
+    const payload = Buffer.from(JSON.stringify(commandArray), 'utf8');
+
+    const options = {
+      hostname: parsed.hostname,
+      port: parsed.port || (isHttps ? 443 : 80),
+      path: parsed.path || '/',
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + UPSTASH_TOKEN,
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Length': payload.length
+      },
+      timeout: 8000
+    };
+
+    const req = transport.request(options, function (res) {
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', function (chunk) { body += chunk; });
+      res.on('end', function () {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          return reject(new Error('Upstash HTTP ' + res.statusCode + ': ' + body.slice(0, 200)));
+        }
+        try {
+          const json = JSON.parse(body);
+          if (json && json.error) {
+            return reject(new Error('Upstash error: ' + json.error));
+          }
+          resolve(json ? json.result : null);
+        } catch (err) {
+          reject(new Error('Upstash invalid JSON: ' + err.message));
+        }
+      });
+    });
+
+    req.on('timeout', function () {
+      req.destroy(new Error('Upstash request timeout'));
+    });
+
+    req.on('error', function (err) {
+      reject(err);
+    });
+
+    req.write(payload);
+    req.end();
+  });
+}
+
+let state = createEmptyState();
+let cloudSyncStatus = {
+  enabled: USE_CLOUD_STORAGE,
+  connected: false,
+  lastSyncedAt: null,
+  lastError: null
+};
+let cloudSaveInFlight = false;
+let cloudSavePending = false;
+
+function scheduleCloudSave() {
+  if (!USE_CLOUD_STORAGE) return;
+  if (cloudSaveInFlight) {
+    cloudSavePending = true;
+    return;
+  }
+  cloudSaveInFlight = true;
+  cloudSavePending = false;
+
+  const snapshot = JSON.stringify(state);
+  upstashCommand(['SET', UPSTASH_KEY, snapshot]).then(function () {
+    cloudSyncStatus.connected = true;
+    cloudSyncStatus.lastSyncedAt = new Date().toISOString();
+    cloudSyncStatus.lastError = null;
+    cloudSaveInFlight = false;
+    if (cloudSavePending) {
+      scheduleCloudSave();
+    }
+  }).catch(function (err) {
+    cloudSyncStatus.lastError = err.message;
+    console.error('[upstash] Save failed, retrying in 1.5s:', err.message);
+    setTimeout(function () {
+      const retrySnapshot = JSON.stringify(state);
+      upstashCommand(['SET', UPSTASH_KEY, retrySnapshot]).then(function () {
+        cloudSyncStatus.connected = true;
+        cloudSyncStatus.lastSyncedAt = new Date().toISOString();
+        cloudSyncStatus.lastError = null;
+      }).catch(function (retryErr) {
+        cloudSyncStatus.lastError = retryErr.message;
+        console.error('[upstash] Retry save failed:', retryErr.message);
+      }).then(function () {
+        cloudSaveInFlight = false;
+        if (cloudSavePending) {
+          scheduleCloudSave();
+        }
+      });
+    }, 1500);
+  });
+}
+
+function loadInitialState() {
+  if (!USE_CLOUD_STORAGE) {
+    state = loadLocalState();
+    return Promise.resolve();
+  }
+
+  return upstashCommand(['GET', UPSTASH_KEY]).then(function (raw) {
+    cloudSyncStatus.connected = true;
+    cloudSyncStatus.lastSyncedAt = new Date().toISOString();
+    cloudSyncStatus.lastError = null;
+
+    if (raw && typeof raw === 'string') {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state = normalizeParsedState(parsed);
+        saveLocalState(state);
+        console.log('[upstash] Loaded existing state from cloud (version ' + state.version + ')');
+        return;
+      }
+    }
+
+    // No cloud state yet: initialize empty state and persist to Upstash
+    state = createEmptyState();
+    saveLocalState(state);
+    return upstashCommand(['SET', UPSTASH_KEY, JSON.stringify(state)]).then(function () {
+      console.log('[upstash] Initialized fresh state in cloud');
+    });
+  }).catch(function (err) {
+    cloudSyncStatus.connected = false;
+    cloudSyncStatus.lastError = err.message;
+    console.error('[upstash] Initial load failed, falling back to local file:', err.message);
+    state = loadLocalState();
+  });
+}
+
 const sseClients = new Set();
 
 function broadcastState() {
@@ -185,7 +338,8 @@ function broadcastState() {
 function commitState() {
   state.version += 1;
   state.updatedAt = new Date().toISOString();
-  saveState(state);
+  saveLocalState(state);
+  scheduleCloudSave();
   broadcastState();
 }
 
@@ -255,7 +409,6 @@ function resolveDrinkSelection(menuItem, body) {
     parts.push(selectedSize.label);
   }
 
-  // Tea base if applicable
   if (Array.isArray(menuItem.teaBases) && menuItem.teaBases.length > 0) {
     let teaBase = cleanText(body.teaBase || '', 20);
     if (menuItem.teaBases.indexOf(teaBase) === -1) {
@@ -264,10 +417,8 @@ function resolveDrinkSelection(menuItem, body) {
     parts.push('茶底:' + teaBase);
   }
 
-  // Ice / Temp
   parts.push(ice);
 
-  // Sweetness
   if (menuItem.sweetnessFixed) {
     parts.push('糖量固定');
   } else {
@@ -278,7 +429,6 @@ function resolveDrinkSelection(menuItem, body) {
     parts.push(sweetness);
   }
 
-  // Toppings (optional multi-select, sorted deterministically for clean merging)
   if (menuItem.allowToppings && Array.isArray(body.toppings) && body.toppings.length > 0) {
     const validToppings = [];
     const seen = {};
@@ -414,7 +564,14 @@ const server = http.createServer(function (req, res) {
   const method = req.method;
 
   if (method === 'GET' && pathname === '/healthz') {
-    return sendJson(res, 200, { ok: true, stores: STORE_IDS, version: state.version });
+    return sendJson(res, 200, {
+      ok: true,
+      stores: STORE_IDS,
+      version: state.version,
+      storage: USE_CLOUD_STORAGE ? 'upstash-redis' : 'local-file',
+      cloudConnected: cloudSyncStatus.connected,
+      lastCloudSyncAt: cloudSyncStatus.lastSyncedAt
+    });
   }
 
   if (method === 'GET' && pathname === '/api/menu') {
@@ -440,7 +597,6 @@ const server = http.createServer(function (req, res) {
     return;
   }
 
-  // Add item to member's order for a store
   if (method === 'POST' && pathname === '/api/orders/add') {
     return readJsonBody(req, function (err, body) {
       if (err) return sendJson(res, 400, { error: err.message });
@@ -451,19 +607,11 @@ const server = http.createServer(function (req, res) {
       const qty = parseInt(body.qty, 10) || 1;
       const note = cleanText(body.note || '', 50);
 
-      if (!storeId) {
-        return sendJson(res, 400, { error: '無效的店家代碼' });
-      }
-      if (!isValidMember(member)) {
-        return sendJson(res, 400, { error: '無效的成員名稱' });
-      }
+      if (!storeId) return sendJson(res, 400, { error: '無效的店家代碼' });
+      if (!isValidMember(member)) return sendJson(res, 400, { error: '無效的成員名稱' });
       const menuItem = STORE_ITEM_MAPS[storeId][itemId];
-      if (!menuItem) {
-        return sendJson(res, 404, { error: '找不到此品項' });
-      }
-      if (qty < 1 || qty > 99) {
-        return sendJson(res, 400, { error: '數量需介於 1 到 99 之間' });
-      }
+      if (!menuItem) return sendJson(res, 404, { error: '找不到此品項' });
+      if (qty < 1 || qty > 99) return sendJson(res, 400, { error: '數量需介於 1 到 99 之間' });
 
       let unitPrice = menuItem.price;
       let modifier = '';
@@ -513,7 +661,6 @@ const server = http.createServer(function (req, res) {
     });
   }
 
-  // Update quantity of an order entry
   if (method === 'POST' && pathname === '/api/orders/update') {
     return readJsonBody(req, function (err, body) {
       if (err) return sendJson(res, 400, { error: err.message });
@@ -550,7 +697,6 @@ const server = http.createServer(function (req, res) {
     });
   }
 
-  // Remove a specific entry
   if (method === 'POST' && pathname === '/api/orders/remove') {
     return readJsonBody(req, function (err, body) {
       if (err) return sendJson(res, 400, { error: err.message });
@@ -571,7 +717,6 @@ const server = http.createServer(function (req, res) {
     });
   }
 
-  // Toggle member's unified "done ordering" status across food & drinks
   if (method === 'POST' && pathname === '/api/member/done') {
     return readJsonBody(req, function (err, body) {
       if (err) return sendJson(res, 400, { error: err.message });
@@ -586,7 +731,6 @@ const server = http.createServer(function (req, res) {
     });
   }
 
-  // Reset orders (requires password; supports single store or 'all' / omitted)
   if (method === 'POST' && pathname === '/api/session/reset') {
     return readJsonBody(req, function (err, body) {
       if (err) return sendJson(res, 400, { error: err.message });
@@ -616,12 +760,15 @@ const server = http.createServer(function (req, res) {
   sendJson(res, 405, { error: 'Method Not Allowed' });
 });
 
-server.listen(PORT, HOST, function () {
-  console.log('==============================================');
-  console.log('  烤串兄弟 × 有飲 Youin｜5人點餐紀錄系統已啟動！');
-  console.log('  本機網址: http://localhost:' + PORT);
-  console.log('  成員名單: ' + MEMBER_IDS.join('、'));
-  console.log('  烤串兄弟: ' + Object.keys(STORE_ITEM_MAPS.bbq).length + ' 項');
-  console.log('  有飲 Youin: ' + Object.keys(STORE_ITEM_MAPS.drink).length + ' 項');
-  console.log('==============================================');
+loadInitialState().then(function () {
+  server.listen(PORT, HOST, function () {
+    console.log('==============================================');
+    console.log('  烤串兄弟 × 有飲 Youin｜5人點餐紀錄系統已啟動！');
+    console.log('  本機網址: http://localhost:' + PORT);
+    console.log('  成員名單: ' + MEMBER_IDS.join('、'));
+    console.log('  烤串兄弟: ' + Object.keys(STORE_ITEM_MAPS.bbq).length + ' 項');
+    console.log('  有飲 Youin: ' + Object.keys(STORE_ITEM_MAPS.drink).length + ' 項');
+    console.log('  儲存模式: ' + (USE_CLOUD_STORAGE ? 'Upstash Redis 雲端持久化' : '本機檔案 (data/orders.json)'));
+    console.log('==============================================');
+  });
 });

@@ -37,5 +37,11 @@ node server.js
    ```
 3. 終端機會印出一個 `https://xxxx-xxxx.trycloudflare.com` 網址，直接貼到 LINE 群組，5 個人用手機點開就能同步點餐！
 
-### 方法二：免費永久網址（Render / Zeabur / Railway）
-本專案已內建 `render.yaml`、`Dockerfile` 與 `package.json`，上傳到 GitHub 後連到 **Render**（Web Service 免費方案）或 **Zeabur** 即可取得固定 HTTPS 網址，以後每次想吃烤串兄弟都用同一個連結！
+### 方法二：免費永久網址 ＋ 雲端持久化（Render + Upstash Redis）
+本專案已內建 `render.yaml`、`Dockerfile` 與零套件 **Upstash Redis REST API** 雲端存檔支援，就算 Render 免費版休眠重啟，大家的點單也 100% 不會遺失！
+
+1. 前往 https://console.upstash.com 免費建立一個 Redis 資料庫（選離台灣最近的地區如 Tokyo / Singapore），複製頁面中的：
+   - `UPSTASH_REDIS_REST_URL`
+   - `UPSTASH_REDIS_REST_TOKEN`
+2. 前往 https://dashboard.render.com → **New +** → **Blueprint**，連結此 GitHub 倉庫，並在環境變數欄位貼上上面兩組 Upstash 資訊即可部署完成！
+3. 部署完成後可開啟 `https://你的網址.onrender.com/healthz`，看到 `"storage": "upstash-redis"` 與 `"cloudConnected": true` 即代表雲端持久化已啟用。
